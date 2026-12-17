@@ -114,6 +114,7 @@ fun createStores(config: Config): Stores {
         val photos = PostgresPhotoStore(db)
         runBlocking { meetings.init(); photos.init() }
         log.info("Incontri e foto salvati su PostgreSQL")
+        runCatching { runBlocking { db.serverVersion() } }.onSuccess { log.info("Versione di PostgreSQL: {}", it) }
         Stores(meetings, photos, persistent = true)
     } catch (e: Exception) {
         log.error("Database non raggiungibile ({}): uso la memoria", e.message)

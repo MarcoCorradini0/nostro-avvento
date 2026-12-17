@@ -122,6 +122,11 @@ class Postgres(databaseUrl: String) {
         }
     }
 
+    /** Es. "18.7": per controllare che Render abbia applicato gli aggiornamenti di sicurezza. */
+    suspend fun serverVersion(): String = sql { c ->
+        c.createStatement().use { st -> st.executeQuery("SHOW server_version").use { rs -> rs.next(); rs.getString(1) } }
+    }
+
     private fun connect(): Connection =
         connection?.takeIf { !it.isClosed && it.isValid(2) }
             ?: DriverManager.getConnection(jdbcUrl, props).also { connection = it }

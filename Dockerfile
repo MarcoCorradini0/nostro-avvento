@@ -26,7 +26,9 @@ RUN jlink \
 # ---- Fase 2: immagine finale minima ------------------------------------------
 FROM alpine:3.24
 # Aggiornamenti di sicurezza di Alpine usciti dopo l'immagine base.
-RUN apk upgrade --no-cache
+# Render tiene in cache questo passaggio: cambiando la data si forza a riscaricare i pacchetti.
+ARG SECURITY_REFRESH=2026-12-17
+RUN echo "aggiornamenti di sicurezza al $SECURITY_REFRESH" && apk upgrade --no-cache
 ENV JAVA_HOME=/jre PATH=/jre/bin:$PATH PORT=8080 WEB_DIR=/app/web
 COPY --from=build /jre /jre
 WORKDIR /app

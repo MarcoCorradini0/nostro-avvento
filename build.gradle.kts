@@ -3,12 +3,12 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     kotlin("jvm") version "2.4.21"
     kotlin("plugin.serialization") version "2.4.21"
-    id("io.ktor.plugin") version "3.6.1" // aggiunge il task buildFatJar
+    id("io.ktor.plugin") version "3.6.3" // aggiunge il task buildFatJar
     application
 }
 
 group = "dev.avvento"
-version = "1.0.0"
+version = "1.0.1"
 
 application {
     mainClass.set("dev.avvento.ApplicationKt")
@@ -23,7 +23,7 @@ dependencies {
     implementation("io.ktor:ktor-server-cio")
     implementation("io.ktor:ktor-server-cors")
     implementation("io.ktor:ktor-server-websockets")
-    implementation("org.postgresql:postgresql:42.7.14")
+    implementation("org.postgresql:postgresql:42.7.15")
     implementation("io.ktor:ktor-server-content-negotiation")
     implementation("io.ktor:ktor-serialization-kotlinx-json")
     // Logger minimale: niente XML da leggere all'avvio, avvio piu' rapido.
